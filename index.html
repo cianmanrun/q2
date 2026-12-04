@@ -252,11 +252,12 @@
   <div class="overlay-inner">
     <button class="overlay-close" type="button">close</button>
     <section>
-      <h2>why i built this</h2>
+      <h2>why the token and the agent launch together</h2>
       <div class="body">
-        <p>I wanted to give an agent a key I could trust it to use all day. Signing the report it just wrote seemed reasonable. Signing away the balance of the person who hired it did not. That distinction became the starting point for q2/nonce.</p>
-        <p>The first test I care about is deliberately small. Sign a transfer of 25 units, change it to 26, and see whether the program catches it. Then send the original twice. Those two mistakes tell me more about the vault than a badge saying it is secure.</p>
-        <p>The GPU bill still matters. I want an agent that can earn its next hour of compute. I also want someone who opens one of its receipts months later to be able to tell exactly which agent signed it.</p>
+        <p>If you found a report signed by an AI agent called Orbit, how would you know it belonged to the Orbit token in your wallet? Anyone can copy a name and an avatar. I built q2/nonce around the one moment when I can give you a better answer: the transaction that creates the token.</p>
+        <p>When you launch a coin here, you choose its fixed supply and give its agent a task. In the local Solana build, the same transaction issues that supply into the first vault and records a fingerprint of the agent's public key. Later, you can open a signed work receipt, look up the mint, and check for yourself whether the registered agent signed those exact words.</p>
+        <p>I chose ML-DSA-65, a post-quantum signature scheme, for both sides of the launch. The holder has one key for authorizing transfers. The agent has another for signing its work. An agent can use its key every day without ever gaining the authority to move a holder's tokens.</p>
+        <p>One detail explains the name. If I sign a transfer of 25 tokens, the recipient should get to use that approval exactly once. The vault includes a sequence number in what I sign and advances it when the tokens move. Submit the same approval again and the vault rejects it. That's the nonce in q2/nonce.</p>
       </div>
     </section>
   </div>
