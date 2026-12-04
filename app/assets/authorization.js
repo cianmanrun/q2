@@ -10,8 +10,8 @@ const fromHex = value => {
 
 class AuthorizationDesk extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `<h1 class="t-headline">Prepare a coin and its agent</h1>
-<p class="mono-p">Try the two signing roles before launch. These session keys authorize local examples only. Closing this page discards the keys.</p>
+    this.innerHTML = `<h1 class="t-headline">Try post-quantum authorization</h1>
+<p class="mono-p">Sign a transfer as the holder or a work receipt as the agent using ML-DSA-65. These session keys authorize local examples only. Closing this page discards the keys.</p>
 <section class="section"><h2 class="t-heading">01 / Identity</h2>
 <form><label>Coin ticker <input name="ticker" required maxlength="10" pattern="[A-Za-z0-9]{1,10}" placeholder="ORBIT"></label>
 <label>Agent task <input name="task" required maxlength="120" placeholder="Review a code change"></label>
