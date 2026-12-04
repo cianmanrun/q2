@@ -19,7 +19,7 @@ assets = {
     "./fonts/eb-garamond-regular.woff2":   ("font/woff2",     ROOT / "fonts/eb-garamond-regular.woff2"),
     "./fonts/eb-garamond-italic.woff2":    ("font/woff2",     ROOT / "fonts/eb-garamond-italic.woff2"),
     "./fonts/jetbrains-mono-regular.woff2":("font/woff2",     ROOT / "fonts/jetbrains-mono-regular.woff2"),
-    "./v2nonce.png":                       ("image/png",      ROOT / "v2nonce.png"),
+    "./q2nonce.png":                       ("image/png",      ROOT / "q2nonce.png"),
 }
 
 replacements = 0
@@ -41,6 +41,7 @@ for script_name in ('live-ca.js', 'runway-chart.js'):
     script_source = (ROOT / 'scripts' / script_name).read_text(encoding='utf-8')
     html = html.replace(script_tag, '<script>\n' + script_source + '\n</script>')
 
+html = html.replace('href="./app/"', 'href="../app/"')
 OUT.write_text(html, encoding="utf-8")
 print()
 print(f"total: {replacements} URLs inlined")

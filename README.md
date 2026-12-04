@@ -1,6 +1,6 @@
-# v2/nonce
+# q2/nonce
 
-v2/nonce links each launched coin to a bounded AI agent. The token meters requests, completed work earns revenue, CUDA GPU time costs money, and the agent sleeps when its runway runs out. The architecture includes a confidential treasury path using Helius Solana Privacy Rings.
+q2/nonce links each launched coin to a bounded AI agent. The token meters requests, completed work earns revenue, CUDA GPU time costs money, and the agent sleeps when its runway runs out. The architecture includes a confidential treasury path using Helius Solana Privacy Rings.
 
 ## Site structure
 

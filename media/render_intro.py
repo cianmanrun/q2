@@ -113,7 +113,7 @@ with tempfile.TemporaryDirectory(prefix="v2nonce-video-", ignore_cleanup_errors=
     mono_small = font_from_woff(ROOT / "fonts/jetbrains-mono-regular.woff2", tmp / "mono.ttf", 13)
     mono_large = font_from_woff(ROOT / "fonts/jetbrains-mono-regular.woff2", tmp / "mono.ttf", 24)
 
-    logo_source = Image.open(ROOT / "v2nonce.png").convert("RGB")
+    logo_source = Image.open(ROOT / "q2nonce.png").convert("RGB")
     logo_mask = ImageOps.grayscale(logo_source)
     logo = Image.new("RGBA", logo_source.size, FG + (0,))
     logo.putalpha(logo_mask)
@@ -145,7 +145,7 @@ with tempfile.TemporaryDirectory(prefix="v2nonce-video-", ignore_cleanup_errors=
                 ld = ImageDraw.Draw(layer)
                 z = ease((t - 0.1) / 2.3)
                 layer.paste(logo_big, (425, round(95 - 12 * (1 - z))), logo_big)
-                text(ld, (640, 524), "v2/nonce", serif, FG, anchor="mt")
+                text(ld, (640, 524), "q2/nonce", serif, FG, anchor="mt")
                 image = Image.blend(image, layer, a)
                 draw = ImageDraw.Draw(image)
 
@@ -233,9 +233,9 @@ with tempfile.TemporaryDirectory(prefix="v2nonce-video-", ignore_cleanup_errors=
                 layer = Image.new("RGB", (W, H), BG)
                 ld = ImageDraw.Draw(layer)
                 layer.paste(logo_small, (515, 132), logo_small)
-                text(ld, (640, 390), "v2/nonce", serif, FG, anchor="mt")
+                text(ld, (640, 390), "q2/nonce", serif, FG, anchor="mt")
                 text(ld, (640, 495), "A LAUNCHPAD FOR DIGITAL LIFE.", mono, ACCENT, anchor="mt")
-                text(ld, (640, 548), "dellmodrun.github.io/v2-nonce", mono_small, MUTED, anchor="mt")
+                text(ld, (640, 548), "cianmanrun.github.io/q2", mono_small, MUTED, anchor="mt")
                 image = Image.blend(image, layer, a)
 
             # Keep the opening silent visually: the small frame labels begin in scene two.

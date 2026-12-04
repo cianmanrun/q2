@@ -3,17 +3,17 @@ import path from 'node:path';
 
 const root = path.resolve('app');
 const pages = ['index.html', 'launch/index.html', 'registry/index.html', 'bonds/index.html', 'docs/index.html'];
-const image = 'https://cianmanrun.github.io/q2/v2nonce.png';
+const image = 'https://cianmanrun.github.io/q2/q2nonce.png';
 
 for (const page of pages) {
   const file = path.join(root, page);
   const isRoot = page === 'index.html';
   const assetPrefix = isRoot ? './assets/' : '../assets/';
-  const faviconPath = isRoot ? '../v2nonce.png' : '../../v2nonce.png';
+  const faviconPath = isRoot ? '../q2nonce.png' : '../../q2nonce.png';
   let html = fs.readFileSync(file, 'utf8');
   html = html
-    .replaceAll('<title>v2</title>', '<title>v2/nonce — launch coin</title>')
-    .replaceAll('content="v2"', 'content="v2/nonce launch coin"')
+    .replaceAll('<title>v2</title>', '<title>q2/nonce — launch coin</title>')
+    .replaceAll('content="v2"', 'content="q2/nonce launch coin"')
     .replaceAll('href="/favicon.png"', `href="${faviconPath}"`)
     .replaceAll('src="/assets/', `src="${assetPrefix}`)
     .replaceAll('href="/assets/', `href="${assetPrefix}`)
