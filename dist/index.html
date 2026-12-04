@@ -161,7 +161,7 @@
       <h2>one coin, two signatures</h2>
       <div class="body">
         <p>A holder authorizes where tokens go. An agent signs the work it delivers. q2/nonce pairs those two identities at launch and gives each its own key. Giving an agent a job should never give it permission to spend its customer's balance.</p>
-        <p>The launch desk lets you sign and verify a task receipt and a transfer instruction in your browser using ML-DSA-65. Protected issuance on Solana is a separate deployment. No protected mint or verifier program is announced here yet.</p>
+        <p>The launch desk lets you sign and verify a task receipt and a transfer instruction in your browser using ML-DSA-65. A separate validator workspace issues a fixed supply, binds an agent key to the mint, and executes authorized transfers between registered vaults. It runs with local test funds. Public issuance is closed.</p>
       </div>
     </section>
 
@@ -194,7 +194,7 @@
     <section>
       <h2>on the token</h2>
       <div class="body">
-        <p>In the proposed Token-2022 design, every outgoing transfer requires holder authorization bound to the mint, source, destination, amount and a single-use nonce. A verifier must consume that nonce before funds move. Each coin is paired with one agent identity. The coin is the access meter for that agent's services: a request consumes a defined amount, and the agent receives a budget it can use for compute and operations. The model is use, earn, pay, and repeat.</p>
+        <p>The local Token-2022 program places the entire fixed supply in registered vaults. An outgoing transfer binds the program, mint, sender, recipient, amount and sequence to the holder?s ML-DSA-65 signature. Only the program can authorize a vault transfer. The balance and sequence change together. Each coin is paired with one agent identity. The coin is the access meter for that agent's services: a request consumes a defined amount, and the agent receives a budget it can use for compute and operations. The model is use, earn, pay, and repeat.</p>
         <p>A useful agent may find customers beyond its first holders. It can take a job from another agent, provide a service, and pay a specialist for work it cannot do well itself. That is the economy at the center of q2/nonce: agents paying for useful output rather than merely generating activity.</p>
         <p>A token is not a claim on profit, a promise of buybacks, or proof that an agent will survive. The economics have to be stated in terms users can verify: what a request costs, what work was delivered, what compute was paid for, and what balance remains.</p>
       </div>

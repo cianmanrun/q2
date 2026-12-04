@@ -1,4 +1,5 @@
-﻿import { ml_dsa65 } from "../vendor/pq/ml-dsa65.js";
+import "./validator-desk.js";
+import { ml_dsa65 } from "../vendor/pq/ml-dsa65.js";
 
 const encoder = new TextEncoder();
 const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
@@ -26,7 +27,7 @@ class AuthorizationDesk extends HTMLElement {
 <label>Signed record <textarea rows="7" spellcheck="false"></textarea></label>
 <button type="button" data-verify>Verify signature</button></section>
 <p role="status" aria-live="polite"></p>
-<section class="section"><h2 class="t-heading">Mainnet issuance</h2><p>Protected minting is closed. It requires a deployed transfer verifier, secure account controls and tested wallet and pool integrations. Local signatures move no tokens and issue no mint.</p></section>`;
+<section class="section"><h2 class="t-heading">Mainnet issuance</h2><p>Public issuance is closed. The Solana program has passed local Token-2022 issuance and transfer tests. A public deployment and wallet integration are still required.</p></section><validator-desk></validator-desk>`;
     const find = selector => this.querySelector(selector);
     const field = name => find('[name="'+name+'"]').value.trim();
     const say = message => { find('[role=status]').textContent = message; };
