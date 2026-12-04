@@ -59,18 +59,21 @@
   .top-img { display: flex; justify-content: center; }
   .top-img img { width: 160px; height: auto; filter: grayscale(15%) brightness(0.97); }
   .head { margin-top: 28px; text-align: center; }
-  .links { margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
-  .links a { color: var(--muted); text-decoration: underline; cursor: pointer; }
-  .links button { padding: 0; background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-  .links button:disabled { text-decoration: none; cursor: default; }
-  .links span.dot { color: var(--muted); margin: 0 10px; }
+  .links, .stats { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font: 12px/1.25 'JetBrains Mono', monospace; }
+  .links { margin-bottom: 12px; }
+  .desk-key { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 4px 9px; color: #e4e2d8; background: #383834; border: 1px solid; border-color: #74736a #20201e #20201e #74736a; box-shadow: inset -1px -1px #45453f; border-radius: 2px; text-decoration: none; font: inherit; white-space: nowrap; cursor: pointer; }
+  .desk-key:hover:not(:disabled) { background: #43433d; }
+  .desk-key:focus-visible { outline: 1px dashed currentColor; outline-offset: -4px; }
+  .desk-key:active:not(:disabled) { border-color: #20201e #74736a #74736a #20201e; box-shadow: inset 1px 1px #262622; }
+  .desk-key:disabled { color: #b9b8ae; background: #30302d; border-color: #494943; box-shadow: none; cursor: default; }
   .fox { display: block; margin: 0 auto 12px; width: 260px; height: auto; }
   .premise { max-width: 36ch; margin: 12px auto 0; font: 400 clamp(21px, 4vw, 29px)/1.2 "EB Garamond", serif; text-align: center; }
   .launch-summary { max-width: 49ch; margin: 10px auto 0; text-align: center; font: 400 18px/1.45 "EB Garamond", serif; color: var(--text); }
-  .stats { margin-top: 30px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
-  .stats a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-  .stats a:hover, .stats a:focus-visible { color: var(--text); }
-  .stats .sep { margin: 0 10px; }
+  .stats { margin-top: 26px; gap: 8px; }
+  .stats .desk-key { min-height: 34px; padding-inline: 17px; }
+  .stats .desk-key-primary { color: #252520; background: #d9d3bd; border-color: #eeeada #625f51 #625f51 #eeeada; box-shadow: inset -1px -1px #aca794; }
+  .stats .desk-key-primary:hover { background: #e6e0cb; }
+  .stats .desk-key-primary:active { border-color: #625f51 #eeeada #eeeada #625f51; box-shadow: inset 1px 1px #aaa592; }
   .chart-wrap { margin: 38px 0 0; padding: 20px 0 0; border-top: 1px solid #797970; }
   .chart-caption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; }
   .chart-caption strong { font: 400 clamp(24px,4vw,31px)/1.12 'EB Garamond',serif; }
@@ -146,13 +149,13 @@
 
   <div class="head">
     <div class="links">
-      <a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer">huggingface</a>
-      <span class="dot">·</span>
-      <a href="#dev-note" data-overlay="overlay-devnote">dev/note</a>
-      <span class="dot">·</span>
-      <a href="https://x.com/Q2noncerunit" target="_blank" rel="noopener noreferrer">@Q2noncerunit</a>
-      <span class="dot">·</span>
-      <button id="live-ca" type="button" disabled>CA: TBA</button>
+      <a class="desk-key" href="https://huggingface.co/" target="_blank" rel="noopener noreferrer">huggingface</a>
+
+      <a class="desk-key" href="#dev-note" data-overlay="overlay-devnote">dev/note</a>
+
+      <a class="desk-key" href="https://x.com/Q2noncerunit" target="_blank" rel="noopener noreferrer">@Q2noncerunit</a>
+
+      <button class="desk-key" id="live-ca" type="button" disabled>CA: TBA</button>
     </div>
     <img class="fox" src="./q2nonce.png" alt="q2/nonce logo" />
     <div class="name">q2/nonce</div>
@@ -161,9 +164,9 @@
   </div>
 
   <div class="stats" aria-label="Project actions">
-    <a href="./app/launch/">launch coin</a>
-    <span class="sep">·</span>
-    <a href="https://pump.fun/" target="_blank" rel="noopener noreferrer">buy q2/nonce</a>
+    <a class="desk-key desk-key-primary" href="./app/launch/">launch coin</a>
+
+    <a class="desk-key" href="https://pump.fun/" target="_blank" rel="noopener noreferrer">buy q2/nonce</a>
   </div>
 
   <figure class="chart-wrap" aria-labelledby="trace-title">
