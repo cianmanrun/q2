@@ -71,10 +71,27 @@
   .stats a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
   .stats a:hover, .stats a:focus-visible { color: var(--text); }
   .stats .sep { margin: 0 10px; }
-  .chart-wrap { margin: 42px 0 0; }
-  .chart-outer { width: 100%; display: flex; flex-direction: column; align-items: center; }
-  .chart { width: 100%; max-width: 680px; height: auto; display: block; }
-  .chart-caption { margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .chart-wrap { margin: 38px 0 0; padding: 20px 0 0; border-top: 1px solid #797970; }
+  .chart-caption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; }
+  .chart-caption strong { font: 400 clamp(24px,4vw,31px)/1.12 'EB Garamond',serif; }
+  .chart-caption small, .trace-unit, .trace-axis, .trace-step, .trace-value { font-family: 'JetBrains Mono',monospace; }
+  .chart-caption small, .trace-unit, .trace-axis { font-size: 11px; color: #bebcb4; }
+  .trace-unit { margin: 23px 0 8px; }
+  .trace-plot { position: relative; margin-left: 41px; height: clamp(128px,22vw,164px); margin-bottom: 34px; }
+  .trace-guide { position: absolute; width: 100%; border-top: 1px dotted #595952; pointer-events: none; }
+  .trace-guide:first-child { border-top-style: solid; }
+  .trace-axis { position: absolute; right: calc(100% + 8px); transform: translateY(-50%); }
+  .trace-bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); }
+  .trace-step { position: relative; border: 0; background: transparent; color: #c3c1b9; font-size: clamp(10px,1.6vw,12px); cursor: pointer; }
+  .trace-step:focus-visible { outline: 1px dashed currentColor; outline-offset: 2px; }
+  .trace-step::before { content: ''; position: absolute; bottom: 0; left: 25%; width: 50%; height: var(--fill); border-top: 2px solid #b0aea5; background: repeating-linear-gradient(135deg,#77776e 0 1px,#484843 1px 4px); }
+  .trace-step[aria-pressed="true"]::before { background: #cdcbc0; border-top-color: #f4f3ec; }
+  .trace-step span { position: absolute; top: calc(100% + 6px); left: 0; width: 100%; white-space: nowrap; }
+  .trace-step[aria-pressed="true"] { color: #fff; }
+  .trace-detail { border-block: 1px solid #54534d; padding: 11px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+  .trace-detail b { font: 400 21px/1.2 'EB Garamond',serif; }
+  .trace-value { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .trace-detail p { flex-basis: 100%; color: #c3c1b9; font-size: 16px; line-height: 1.35; min-height: 2.7em; }
   .sections { margin-top: 80px; }
   section { margin-top: 50px; }
   section h2 { font-family: 'EB Garamond', serif; font-style: italic; font-weight: 400; font-size: 16px; color: var(--muted); margin-bottom: 32px; }
@@ -121,7 +138,6 @@
     .col { max-width: 92vw; padding: 0 12px; }
     .top-img img { width: 130px !important; }
     .name { font-size: 44px !important; }
-    .chart { max-width: 100% !important; }
   }
 </style>
 </head>
@@ -150,11 +166,9 @@
     <a href="https://pump.fun/" target="_blank" rel="noopener noreferrer">buy q2/nonce</a>
   </div>
 
-  <figure class="chart-wrap">
-    <div class="chart-outer">
-      <svg viewBox="0 0 490 206" class="chart" id="chart" role="img" aria-labelledby="trace-title trace-desc"></svg>
-    </div>
-    <figcaption class="chart-caption">One transfer authorization on a local Solana test run. Setup prepares the holder's signature for verification. The next six instructions check the matrix one row at a time; the last also checks the final challenge.</figcaption>
+  <figure class="chart-wrap" aria-labelledby="trace-title">
+    <figcaption class="chart-caption"><strong id="trace-title">Verifying a holder signature</strong><small>ML-DSA-65 / local Solana run</small></figcaption>
+    <div id="chart"><p class="trace-unit">Verification takes seven instructions. The final step used 627,647 compute units in this run.</p></div>
   </figure>
 
   <div class="sections" id="sections">
@@ -380,33 +394,39 @@
 
 </script>
 <script>
-(() => {
-  // One successful holder proof from protocol/tests/local.py. Each row is a separate instruction.
+﻿(() => {
+  // Compute units for a single successful holder proof in protocol/tests/local.py.
   const units = [453784, 530976, 531097, 531000, 531048, 531037, 627647];
-  const stages = ["setup", "row 1", "row 2", "row 3", "row 4", "row 5", "row 6"];
-  const x = index => 48 + index * 69;
-  const y = value => 174 - (value - 400000) * 0.00056;
-  const ticks = [400000, 500000, 600000];
-  const grid = ticks.map(value =>
-    `<path d="M48 ${y(value)}H462" stroke="#555550" stroke-dasharray="2 4"/>
-     <text x="39" y="${y(value) + 4}" text-anchor="end">${value / 1000}k</text>`
+  const chart = document.getElementById("chart");
+  const format = value => value.toLocaleString("en-US");
+  const steps = units.map((value, index) => {
+    const label = index === 0 ? "Setup" : "Row " + index;
+    return `<button type="button" class="trace-step" aria-label="${label}, ${format(value)} compute units"
+      aria-pressed="false" style="--fill:${value / 700000 * 100}%"><span>${label}</span></button>`;
+  }).join("");
+  const guides = [0, 200000, 400000, 600000].map(value =>
+    `<div class="trace-guide" aria-hidden="true" style="bottom:${value / 700000 * 100}%"><span class="trace-axis">${value ? value / 1000 + "k" : "0"}</span></div>`
   ).join("");
-  const points = units.map((value, index) => `${x(index)},${y(value)}`).join(" ");
-  const markers = units.map((value, index) =>
-    `<g><title>${stages[index]}: ${value.toLocaleString("en-US")} compute units</title>
-     <circle cx="${x(index)}" cy="${y(value)}" r="3.2" fill="#e4e3dd"/>
-     <text x="${x(index)}" y="196" text-anchor="middle">${stages[index]}</text></g>`
-  ).join("");
-  document.getElementById("chart").innerHTML =
-    `<title id="trace-title">ML-DSA-65 holder signature verification</title>
-     <desc id="trace-desc">Compute units used by each of seven instructions in one successful local verification: ${units.join(", ")}.</desc>
-     <g font-family="JetBrains Mono, monospace" font-size="13" fill="#b8b5ac">
-       <text x="0" y="17" fill="#e4e3dd">ML-DSA-65 / holder signature</text>
-       <text x="0" y="38">compute units per instruction</text>
-       ${grid}
-       <polyline points="${points}" fill="none" stroke="#c5c3bb" stroke-width="1.6"/>
-       ${markers}
-     </g>`;
+  chart.innerHTML = `<p class="trace-unit">Compute units per instruction</p>
+    <div class="trace-plot">${guides}<div class="trace-bars" role="group" aria-label="Verification steps">${steps}</div></div>
+    <div class="trace-detail"><b></b><span class="trace-value"></span><p></p></div>`;
+  const buttons = [...chart.querySelectorAll(".trace-step")];
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(index === i)));
+    chart.querySelector(".trace-detail b").textContent = index === 0 ? "Signature setup" :
+      index === 6 ? "Final challenge check" : "Matrix row " + index;
+    chart.querySelector(".trace-value").textContent = format(units[index]) + " CU";
+    chart.querySelector(".trace-detail p").textContent = index === 0 ?
+      "The verifier checks the signature encoding and prepares the challenge and response." :
+      index === 6 ? "The verifier finishes the sixth row and compares the reconstructed challenge with the signed challenge." :
+      "The verifier reconstructs row " + index + " of the six-row matrix for this signature.";
+  }
+  buttons.forEach((button, i) => {
+    button.addEventListener("click", () => select(i));
+    button.addEventListener("focus", () => select(i));
+    button.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") select(i); });
+  });
+  select(6);
 })();
 
 </script>

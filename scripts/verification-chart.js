@@ -1,28 +1,34 @@
-(() => {
-  // One successful holder proof from protocol/tests/local.py. Each row is a separate instruction.
+﻿(() => {
+  // Compute units for a single successful holder proof in protocol/tests/local.py.
   const units = [453784, 530976, 531097, 531000, 531048, 531037, 627647];
-  const stages = ["setup", "row 1", "row 2", "row 3", "row 4", "row 5", "row 6"];
-  const x = index => 48 + index * 69;
-  const y = value => 174 - (value - 400000) * 0.00056;
-  const ticks = [400000, 500000, 600000];
-  const grid = ticks.map(value =>
-    `<path d="M48 ${y(value)}H462" stroke="#555550" stroke-dasharray="2 4"/>
-     <text x="39" y="${y(value) + 4}" text-anchor="end">${value / 1000}k</text>`
+  const chart = document.getElementById("chart");
+  const format = value => value.toLocaleString("en-US");
+  const steps = units.map((value, index) => {
+    const label = index === 0 ? "Setup" : "Row " + index;
+    return `<button type="button" class="trace-step" aria-label="${label}, ${format(value)} compute units"
+      aria-pressed="false" style="--fill:${value / 700000 * 100}%"><span>${label}</span></button>`;
+  }).join("");
+  const guides = [0, 200000, 400000, 600000].map(value =>
+    `<div class="trace-guide" aria-hidden="true" style="bottom:${value / 700000 * 100}%"><span class="trace-axis">${value ? value / 1000 + "k" : "0"}</span></div>`
   ).join("");
-  const points = units.map((value, index) => `${x(index)},${y(value)}`).join(" ");
-  const markers = units.map((value, index) =>
-    `<g><title>${stages[index]}: ${value.toLocaleString("en-US")} compute units</title>
-     <circle cx="${x(index)}" cy="${y(value)}" r="3.2" fill="#e4e3dd"/>
-     <text x="${x(index)}" y="196" text-anchor="middle">${stages[index]}</text></g>`
-  ).join("");
-  document.getElementById("chart").innerHTML =
-    `<title id="trace-title">ML-DSA-65 holder signature verification</title>
-     <desc id="trace-desc">Compute units used by each of seven instructions in one successful local verification: ${units.join(", ")}.</desc>
-     <g font-family="JetBrains Mono, monospace" font-size="13" fill="#b8b5ac">
-       <text x="0" y="17" fill="#e4e3dd">ML-DSA-65 / holder signature</text>
-       <text x="0" y="38">compute units per instruction</text>
-       ${grid}
-       <polyline points="${points}" fill="none" stroke="#c5c3bb" stroke-width="1.6"/>
-       ${markers}
-     </g>`;
+  chart.innerHTML = `<p class="trace-unit">Compute units per instruction</p>
+    <div class="trace-plot">${guides}<div class="trace-bars" role="group" aria-label="Verification steps">${steps}</div></div>
+    <div class="trace-detail"><b></b><span class="trace-value"></span><p></p></div>`;
+  const buttons = [...chart.querySelectorAll(".trace-step")];
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(index === i)));
+    chart.querySelector(".trace-detail b").textContent = index === 0 ? "Signature setup" :
+      index === 6 ? "Final challenge check" : "Matrix row " + index;
+    chart.querySelector(".trace-value").textContent = format(units[index]) + " CU";
+    chart.querySelector(".trace-detail p").textContent = index === 0 ?
+      "The verifier checks the signature encoding and prepares the challenge and response." :
+      index === 6 ? "The verifier finishes the sixth row and compares the reconstructed challenge with the signed challenge." :
+      "The verifier reconstructs row " + index + " of the six-row matrix for this signature.";
+  }
+  buttons.forEach((button, i) => {
+    button.addEventListener("click", () => select(i));
+    button.addEventListener("focus", () => select(i));
+    button.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") select(i); });
+  });
+  select(6);
 })();

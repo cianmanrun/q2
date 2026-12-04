@@ -35,7 +35,8 @@ for url, (mime, path) in assets.items():
     replacements += before - after
 
 for script_name in ('live-ca.js', 'verification-chart.js'):
-    script_tag = f'<script src="./scripts/{script_name}"></script>'
+    url = script_name + ("?v=2" if script_name == "verification-chart.js" else "")
+    script_tag = f'<script src="./scripts/{url}"></script>'
     if script_tag not in html:
         raise RuntimeError(f'{script_name} reference not found')
     script_source = (ROOT / 'scripts' / script_name).read_text(encoding='utf-8')
