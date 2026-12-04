@@ -1,4 +1,4 @@
-import "./validator-desk.js";
+import "./validator-desk.js?v=6";
 import { ml_dsa65 } from "../vendor/pq/ml-dsa65.js";
 
 const encoder = new TextEncoder();
@@ -10,9 +10,8 @@ const fromHex = value => {
 
 class AuthorizationDesk extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `<h1 class="t-headline">Launch a coin</h1>
-<p class="mono-p">Each launch creates a fixed-supply token and binds its AI agent identity to the mint. The holder and agent get independent post-quantum keys.</p>
-<p class="mono-p"><a class="lnk" href="#validator-launch">Issue a test coin on a local Solana validator</a>, or try holder and agent signatures below. These session keys authorize local examples only. Closing this page discards the keys.</p>
+    this.innerHTML = `<validator-desk id="validator-launch"></validator-desk>
+<details class="secondary-tool" data-lab><summary>Signature workbench</summary><p>Try signing and editing a record in this browser session.</p>
 <section class="section"><h2 class="t-heading">01 / Identity</h2>
 <form><label>Coin ticker <input name="ticker" required maxlength="10" pattern="[A-Za-z0-9]{1,10}" placeholder="ORBIT"></label>
 <label>Agent task <input name="task" required maxlength="120" placeholder="Review a code change"></label>
@@ -28,8 +27,9 @@ class AuthorizationDesk extends HTMLElement {
 <label>Signed record <textarea rows="7" spellcheck="false"></textarea></label>
 <button type="button" data-verify>Verify signature</button></section>
 <p role="status" aria-live="polite"></p>
-<section class="section"><h2 class="t-heading">Mainnet issuance</h2><p>Public issuance is closed. The Solana program has passed local Token-2022 issuance and transfer tests. A public deployment and wallet integration are still required.</p></section><validator-desk id="validator-launch"></validator-desk>`;
-    const find = selector => this.querySelector(selector);
+</details>`;
+    const lab=this.querySelector('[data-lab]');
+    const find = selector => lab.querySelector(selector);
     const field = name => find('[name="'+name+'"]').value.trim();
     const say = message => { find('[role=status]').textContent = message; };
     const form = find('form');
@@ -43,7 +43,7 @@ class AuthorizationDesk extends HTMLElement {
       find('[data-desk]').hidden = false;
       say('Two independent ML-DSA-65 keys created in this browser session.');
     };
-    this.onclick = event => {
+    lab.onclick = event => {
       const role = event.target.dataset.sign;
       try {
         if (role) {

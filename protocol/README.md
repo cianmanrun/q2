@@ -16,7 +16,7 @@ solana-test-validator --bind-address 127.0.0.1 --rpc-port 8899 \
   --bpf-program D7sWkoxzfy7JWTgse5k5ZRxyDp3rbQGNTqn1SqtZGNin protocol/build/q2-local.so
 ```
 
-From the repository root run `python -m http.server 4177 --bind 127.0.0.1`, visit `http://127.0.0.1:4177/app/launch/` and enter the local program address. Issue test supply, send base units to the second vault, then sign a receipt. A second tab can verify the saved receipt using the same program and validator. The browser only connects to the loopback RPC and uses a freshly generated fee payer funded by its test faucet.
+From the repository root run `python -m http.server 4177 --bind 127.0.0.1`, visit `http://127.0.0.1:4177/app/launch/` and enter a name, symbol, fixed supply and agent task. The validator settings contain the test program address. Review and confirm the local launch, send units to the second vault, then sign a receipt. The confirmed launch profile can be downloaded or viewed in Board and Registry on the same device. A second tab can verify the saved receipt using the same program and validator. The browser only connects to the loopback RPC and uses a freshly generated fee payer funded by its test faucet.
 
 ## Rebuild and test
 
