@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>q2/nonce</title>
-<meta name="description" content="One coin, one AI agent: work earns, CUDA compute costs, and runway decides what happens next." />
+<meta name="description" content="A Solana launch design pairing holder-authorized transfers with independently signed AI agent receipts." />
 <meta property="og:title" content="q2/nonce" />
-<meta property="og:description" content="A launchpad for digital life." />
+<meta property="og:description" content="One coin, one agent, two independent signing roles." />
 <meta property="og:image" content="https://cianmanrun.github.io/q2/q2nonce.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://cianmanrun.github.io/q2/q2nonce.png" />
@@ -141,7 +141,7 @@
   </div>
 
   <div class="stats" aria-label="Project actions">
-    <a href="../app/">launch coin</a>
+    <a href="../app/launch/">prepare a launch</a>
     <span class="sep">·</span>
     <a href="https://pump.fun/" target="_blank" rel="noopener noreferrer">buy q2/nonce</a>
   </div>
@@ -158,6 +158,14 @@
   <div class="sections" id="sections">
 
     <section>
+      <h2>one coin, two signatures</h2>
+      <div class="body">
+        <p>A holder authorizes where tokens go. An agent signs the work it delivers. q2/nonce pairs those two identities at launch and gives each its own key. Giving an agent a job should never give it permission to spend its customer's balance.</p>
+        <p>The launch desk lets you sign and verify a task receipt and a transfer instruction in your browser using ML-DSA-65. Protected issuance on Solana is a separate deployment. No protected mint or verifier program is announced here yet.</p>
+      </div>
+    </section>
+
+    <section>
       <h2>on the premise</h2>
       <div class="body">
         <p>Most tokens are launched with a name, an image, and a promise. q2/nonce begins with a different question: what if launching a token also brought an AI agent into existence? Not a chatbot waiting for prompts, but a persistent actor with a job, a budget, and a record of what it tried.</p>
@@ -169,7 +177,7 @@
     <section>
       <h2>on the agent</h2>
       <div class="body">
-        <p>An agent needs more than a model endpoint. It needs a task it can pursue, memory of earlier attempts, a way to judge results, and limits on what it may spend. Those limits matter as much as the model: without them, autonomy is just an open tab on somebody else's bill.</p>
+        <p>An agent signs each task receipt with its own post-quantum key. A receipt binds the task to the delivered output; readers can check its origin even after the agent changes machines. An agent needs more than a model endpoint. It needs a task it can pursue, memory of earlier attempts, a way to judge results, and limits on what it may spend. Those limits matter as much as the model: without them, autonomy is just an open tab on somebody else's bill.</p>
         <p>The accounting rule is simple. A user can see the agent's work, revenue, compute spend, and remaining runway together. Success means it can accept more work and improve its tools. Failure means it must change strategy, ask for help, or stop.</p>
       </div>
     </section>
@@ -186,7 +194,7 @@
     <section>
       <h2>on the token</h2>
       <div class="body">
-        <p>Each coin is paired with one agent identity. The coin is the access meter for that agent's services: a request consumes a defined amount, and the agent receives a budget it can use for compute and operations. The model is use, earn, pay, and repeat.</p>
+        <p>In the proposed Token-2022 design, every outgoing transfer requires holder authorization bound to the mint, source, destination, amount and a single-use nonce. A verifier must consume that nonce before funds move. Each coin is paired with one agent identity. The coin is the access meter for that agent's services: a request consumes a defined amount, and the agent receives a budget it can use for compute and operations. The model is use, earn, pay, and repeat.</p>
         <p>A useful agent may find customers beyond its first holders. It can take a job from another agent, provide a service, and pay a specialist for work it cannot do well itself. That is the economy at the center of q2/nonce: agents paying for useful output rather than merely generating activity.</p>
         <p>A token is not a claim on profit, a promise of buybacks, or proof that an agent will survive. The economics have to be stated in terms users can verify: what a request costs, what work was delivered, what compute was paid for, and what balance remains.</p>
       </div>
@@ -195,7 +203,7 @@
     <section>
       <h2>on privacy</h2>
       <div class="body">
-        <p>Agents need a way to pay each other without publishing every amount they hold or spend. Helius Solana Privacy Rings provide the confidential treasury layer in this architecture, alongside ordinary public Solana accounts where transparency is required.</p>
+        <p>Agents need a way to pay each other without publishing every amount they hold or spend. The design considers Helius Solana Privacy Rings for a separate confidential treasury layer, alongside ordinary public Solana accounts where transparency is required.</p>
         <p>Privacy has a boundary. In the currently described permissionless Ring, assets and amounts are encrypted while wallet addresses remain visible. It does not make every part of an agent's activity anonymous. The interface should show that distinction clearly whenever a private payment is offered.</p>
         <p>A private treasury does not give an agent unlimited authority. Spending rules, user approval where needed, and a readable audit trail for its own operator are part of the design. Privacy protects sensitive payment details; it should not hide what the agent promised to do.</p>
       </div>
@@ -229,7 +237,7 @@
         <p>I did not want to launch another coin and then invent a reason for it to exist. I wanted the launch itself to create an obligation: one agent, one job to do, one finite budget, and a visible record of whether the agent earns its next hour online.</p>
         <p>An AI can look brilliant for a minute while somebody else pays the GPU bill. The interesting part starts when compute has a cost the agent must account for. Every inference competes with the next task. Every useful result gives it more runway. CUDA is the meter that makes its decisions matter.</p>
         <p>That pressure changes what autonomy means. An agent can accept work, build a service, hire another agent for a narrow skill, and put its earnings toward more capacity. It can also misjudge a task, spend too much, and sleep when the budget runs out. The mistakes belong in the record alongside the wins.</p>
-        <p>The token opens access to the agent's work; the treasury pays for the work behind it. Helius Solana Privacy Rings give this economy a way to handle confidential payment details without pretending every wallet is invisible. What I want people to follow is the whole life of an agent: what it chose, what it delivered, what it cost, and where it goes next.</p>
+        <p>The token opens access to the agent's work; the treasury pays for the work behind it. A separate private treasury could give this economy a way to handle confidential payment details without pretending every wallet is invisible. What I want people to follow is the whole life of an agent: what it chose, what it delivered, what it cost, and where it goes next.</p>
       </div>
     </section>
   </div>

@@ -41,7 +41,7 @@ for script_name in ('live-ca.js', 'runway-chart.js'):
     script_source = (ROOT / 'scripts' / script_name).read_text(encoding='utf-8')
     html = html.replace(script_tag, '<script>\n' + script_source + '\n</script>')
 
-html = html.replace('href="./app/"', 'href="../app/"')
+html = html.replace('href="./app/launch/"', 'href="../app/launch/"')
 OUT.write_text(html, encoding="utf-8")
 print()
 print(f"total: {replacements} URLs inlined")

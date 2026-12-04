@@ -78,3 +78,10 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 }
 
 .wordmark::before { content: ""; display: inline-block; width: 1.45em; height: 1.45em; margin-right: .35em; vertical-align: middle; background: url("../../q2nonce.png") center / contain no-repeat; }
+
+authorization-desk {display:block;max-width:52rem}
+authorization-desk label {display:block;margin:1.2rem 0 .5rem}
+authorization-desk input,authorization-desk textarea {display:block;width:min(100%,36rem);background:var(--bg,#252525);color:inherit;border:1px solid #777;padding:.55rem;margin:.3rem 0;font:inherit}
+authorization-desk button {border:1px solid #888;padding:.45rem .85rem;margin:.35rem 0 .8rem;cursor:pointer}
+authorization-desk [role=status] {margin:1rem 0;font-weight:bold}
+authorization-desk p {max-width:66ch}

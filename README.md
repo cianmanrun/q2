@@ -19,4 +19,8 @@ Run `python bundle.py` after editing the landing page, then push `main` to publi
 
 ## Operational status
 
-The imported app can prepare a coin launch, but the autonomous agent runtime, compute billing and Privacy Rings integration are separate work. The disabled reservation control must stay disabled until the old fee path is replaced. Site copy and launch actions must not imply these services are live before their on-chain and backend components are deployed and verified.
+The launch desk signs and verifies local ML-DSA-65 records with independent ephemeral keys for the agent and the holder. Keys are discarded on navigation. The transfer example does not submit a transaction or protect a mint. Historical board and bond records are separate from protected issuance.
+
+The proposed mainnet design requires a Token-2022 verifier, atomic nonce consumption, secure authority and recovery rules, protected token accounts, wallet and pool compatibility testing. No verifier program or protected mint is published. The autonomous agent runtime, compute billing and confidential payments are separate integrations.
+
+The browser bundles the ML-DSA-65 export from @noble/post-quantum 0.7.1 locally. Dependency licenses are in app/vendor/pq.
