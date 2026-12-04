@@ -11,6 +11,7 @@ const fromHex = value => {
 class AuthorizationDesk extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `<h1 class="t-headline">Launch a coin</h1>
+<p class="mono-p">Each launch creates a fixed-supply token and binds its AI agent identity to the mint. The holder and agent get independent post-quantum keys.</p>
 <p class="mono-p"><a class="lnk" href="#validator-launch">Issue a test coin on a local Solana validator</a>, or try holder and agent signatures below. These session keys authorize local examples only. Closing this page discards the keys.</p>
 <section class="section"><h2 class="t-heading">01 / Identity</h2>
 <form><label>Coin ticker <input name="ticker" required maxlength="10" pattern="[A-Za-z0-9]{1,10}" placeholder="ORBIT"></label>

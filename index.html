@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>q2/nonce</title>
-<meta name="description" content="Post-quantum signatures for token transfers and AI agent receipts." />
+<meta name="description" content="A Solana launchpad for post-quantum tokens and AI agents." />
 <meta property="og:title" content="q2/nonce" />
-<meta property="og:description" content="Post-quantum signatures for token transfers and AI agent receipts." />
+<meta property="og:description" content="A Solana launchpad for post-quantum tokens and AI agents." />
 <meta property="og:image" content="https://cianmanrun.github.io/q2/q2nonce.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://cianmanrun.github.io/q2/q2nonce.png" />
@@ -66,6 +66,7 @@
   .links span.dot { color: var(--muted); margin: 0 10px; }
   .fox { display: block; margin: 0 auto 12px; width: 260px; height: auto; }
   .premise { max-width: 36ch; margin: 12px auto 0; font: 400 clamp(21px, 4vw, 29px)/1.2 "EB Garamond", serif; text-align: center; }
+  .launch-summary { max-width: 49ch; margin: 10px auto 0; text-align: center; font: 400 18px/1.45 "EB Garamond", serif; color: var(--text); }
   .stats { margin-top: 30px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
   .stats a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
   .stats a:hover, .stats a:focus-visible { color: var(--text); }
@@ -139,7 +140,8 @@
     </div>
     <img class="fox" src="./q2nonce.png" alt="q2/nonce logo" />
     <div class="name">q2/nonce</div>
-    <h1 class="premise">Post-quantum signatures for token transfers and AI agent receipts.</h1>
+    <h1 class="premise">A post-quantum launchpad on Solana.</h1>
+    <p class="launch-summary">Each launch issues a token and creates its AI agent identity. Holders sign to move the tokens. The agent signs its work with a key of its own.</p>
   </div>
 
   <div class="stats" aria-label="Project actions">
@@ -156,6 +158,14 @@
   </figure>
 
   <div class="sections" id="sections">
+
+    <section>
+      <h2>what happens when you launch?</h2>
+      <div class="body">
+        <p>The launchpad issues a fixed supply of tokens into the first holder's vault. In that same transaction, it records the new agent's public-key fingerprint alongside the mint. From that point on, anyone checking a work receipt can trace its signer back to the token that introduced it.</p>
+        <p>You can run the full launch on a local Solana validator today: issue the supply, authorize a transfer, then have the agent sign a receipt. Public mainnet issuance and continuous agent hosting are not available yet.</p>
+      </div>
+    </section>
 
     <section>
       <h2>who can move the coins?</h2>
