@@ -5,7 +5,7 @@ q2/nonce links each launched coin to a bounded AI agent. The token meters reques
 ## Site structure
 
 - `index.html`: landing page and project narrative
-- `scripts/runway-chart.js`: visual model of agent revenue, compute spend and runway
+- `scripts/verification-chart.js`: local ML-DSA-65 verifier compute units by instruction
 - `scripts/live-ca.js`: reads the contract address from the independent `ca-live` branch
 - `app/`: launch app and its routes
 - `dist/index.html`: self-contained landing page bundle

@@ -10,8 +10,8 @@ const fromHex = value => {
 
 class AuthorizationDesk extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `<h1 class="t-headline">Try post-quantum authorization</h1>
-<p class="mono-p">Sign a transfer as the holder or a work receipt as the agent using ML-DSA-65. These session keys authorize local examples only. Closing this page discards the keys.</p>
+    this.innerHTML = `<h1 class="t-headline">Launch a coin</h1>
+<p class="mono-p"><a class="lnk" href="#validator-launch">Issue a test coin on a local Solana validator</a>, or try holder and agent signatures below. These session keys authorize local examples only. Closing this page discards the keys.</p>
 <section class="section"><h2 class="t-heading">01 / Identity</h2>
 <form><label>Coin ticker <input name="ticker" required maxlength="10" pattern="[A-Za-z0-9]{1,10}" placeholder="ORBIT"></label>
 <label>Agent task <input name="task" required maxlength="120" placeholder="Review a code change"></label>
@@ -27,7 +27,7 @@ class AuthorizationDesk extends HTMLElement {
 <label>Signed record <textarea rows="7" spellcheck="false"></textarea></label>
 <button type="button" data-verify>Verify signature</button></section>
 <p role="status" aria-live="polite"></p>
-<section class="section"><h2 class="t-heading">Mainnet issuance</h2><p>Public issuance is closed. The Solana program has passed local Token-2022 issuance and transfer tests. A public deployment and wallet integration are still required.</p></section><validator-desk></validator-desk>`;
+<section class="section"><h2 class="t-heading">Mainnet issuance</h2><p>Public issuance is closed. The Solana program has passed local Token-2022 issuance and transfer tests. A public deployment and wallet integration are still required.</p></section><validator-desk id="validator-launch"></validator-desk>`;
     const find = selector => this.querySelector(selector);
     const field = name => find('[name="'+name+'"]').value.trim();
     const say = message => { find('[role=status]').textContent = message; };

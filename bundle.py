@@ -34,7 +34,7 @@ for url, (mime, path) in assets.items():
     print(f"  {url:40s} -> inlined ({before - after} replacements, {path.stat().st_size:>7} bytes raw)")
     replacements += before - after
 
-for script_name in ('live-ca.js', 'runway-chart.js'):
+for script_name in ('live-ca.js', 'verification-chart.js'):
     script_tag = f'<script src="./scripts/{script_name}"></script>'
     if script_tag not in html:
         raise RuntimeError(f'{script_name} reference not found')

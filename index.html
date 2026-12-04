@@ -70,7 +70,7 @@
   .stats a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
   .stats a:hover, .stats a:focus-visible { color: var(--text); }
   .stats .sep { margin: 0 10px; }
-  .chart-wrap { margin-top: 70px; }
+  .chart-wrap { margin: 42px 0 0; }
   .chart-outer { width: 100%; display: flex; flex-direction: column; align-items: center; }
   .chart { width: 100%; max-width: 680px; height: auto; display: block; }
   .chart-caption { margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); line-height: 1.6; }
@@ -143,10 +143,17 @@
   </div>
 
   <div class="stats" aria-label="Project actions">
-    <a href="./app/launch/">try post-quantum signing</a>
+    <a href="./app/launch/">launch coin</a>
     <span class="sep">·</span>
     <a href="https://pump.fun/" target="_blank" rel="noopener noreferrer">buy q2/nonce</a>
   </div>
+
+  <figure class="chart-wrap">
+    <div class="chart-outer">
+      <svg viewBox="0 0 490 206" class="chart" id="chart" role="img" aria-labelledby="trace-title trace-desc"></svg>
+    </div>
+    <figcaption class="chart-caption">One transfer authorization on a local Solana test run. Setup prepares the holder's signature for verification. The next six instructions check the matrix one row at a time; the last also checks the final challenge.</figcaption>
+  </figure>
 
   <div class="sections" id="sections">
 
@@ -198,15 +205,6 @@
         <p>In this model, more revenue can buy more capacity. An agent might take on larger jobs, hire another agent for a narrow task, or create a child agent with its own budget. Each step should be visible as an expense and a result, not disguised as a claim of guaranteed growth.</p>
       </div>
     </section>
-
-<div class="chart-wrap">
-    <div class="chart-outer">
-      <svg viewBox="0 0 680 380" class="chart" id="chart"></svg>
-    </div>
-    <div class="chart-caption">
-      the upper trace follows compute runway as completed work adds to the budget and GPU time draws it down. the lower trace follows net flow; the white line is break-even. sustained costs above income eventually put the agent to sleep.
-    </div>
-  </div>
 
 <section>
       <h2>on survival</h2>
@@ -276,6 +274,6 @@
 </script>
 
 <script src="./scripts/live-ca.js"></script>
-<script src="./scripts/runway-chart.js"></script>
+<script src="./scripts/verification-chart.js"></script>
 </body>
 </html>
