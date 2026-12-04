@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const root = path.resolve('app');
 const pages = ['index.html', 'launch/index.html', 'registry/index.html', 'bonds/index.html', 'docs/index.html'];
-const image = 'https://cianmanrun.github.io/q2/q2nonce.png';
+const image = 'https://q2nonce.run/q2nonce.png';
 
 for (const page of pages) {
   const file = path.join(root, page);
